@@ -12,31 +12,51 @@
 | Saturated Water Content| thetasat | static| netCDF |
 
 ## Look-up tables
-Root depth look-up table (Tang et al., 2016) 
+Root depth look-up table (Yang et al., 2016) 
 
 | WaPOR Land Cover Class |Root depth (mm)|
-| -------------:|-----:|
-| Shrubland| p |
-| Grassland| |
-| Cropland, rainfed| i |  
-| Cropland, irrigated or under water management| nRD |
-| Cropland, fallow| ret|
-| Built-up| lcc| 
-| Bare/sparse vegetation| luwa | 
-| Permanent snow/ice| thetasat |
-| Water bodies| thetasat |
-| Temporary water bodies| thetasat |
-| Temporary water bodies| thetasat |
-| Temporary water bodies| thetasat |
-| Temporary water bodies| thetasat |
+|:-|:-:|
+| Shrubland| 370 |
+| Grassland| 510|
+| Cropland, rainfed| 550 |  
+| Cropland, irrigated or under water management| 550|
+| Cropland, fallow| 550|
+| Built-up| 370| 
+| Bare/sparse vegetation| 370| 
+| Permanent snow/ice| 0 |
+| Water bodies| 0 |
+| Temporary water bodies| 0 |
+| Shrub or herbaceous cover, flooded| 0 |
+| Tree cover: closed, evergreen needle-leaved| 1800|
+| Tree cover: closed, evergreen broad-leaved| 3140|
+| Tree cover: closed, deciduous broad-leaved| 1070|
+| Tree cover: closed, mixed type| 2000|
+| Tree cover: closed, unknown type| 2000|
+| Tree cover: open, evergreen needle-leaved| 1800|
+| Tree cover: open, evergreen broad-leaved| 3140|
+|Tree cover: open, deciduous needle-leaved| 1070|
+|Tree cover: open, deciduous broad-leaved| 1070|
+| Tree cover: open, mixed type| 2000|
+| Tree cover: open, unknown type| 2000|
+| Seawater| 0|
+
+Consumed fraction per land use class
+
+|Landuse/Land cover class|Consumed fraction (f_consumed)|
+| :- | :-: |
+|Natural land use classes| 1.00|
+|Rainfed crops| 1.00|
+|Irrigated crops|0.80|
+
 ## Intermediate variables
 | Variable Name|Shortname|Timestep| DataType  |
 | ------------- |:-------------:|:-------------:| -----:|
-| Surface Runoff      | etrain | monthly| netCDF |
-| Incremental Surface Runoff| etincr |monthly| netCDF |
-| Percolation| etincr |monthly| netCDF |
-| Incremental Percolation| etincr |monthly| netCDF |
-| Soil moisture storage| sm |monthly| netCDF |
+| Supply      | qsupply| monthly| xarray.DataArray|
+| Surface Runoff      | sro| monthly| xarray.DataArray|
+| Incremental Surface Runoff| sro_incr|monthly| xarray.DataArray|
+| Percolation| perc|monthly| xarray.DataArray|
+| Incremental Percolation| perc_incr|monthly| xarray.DataArray|
+| Soil moisture storage| sm |monthly| xarray.DataArray|
 
 ## Output Data
 | Variable Name|Shortname|Timestep| DataType  |
