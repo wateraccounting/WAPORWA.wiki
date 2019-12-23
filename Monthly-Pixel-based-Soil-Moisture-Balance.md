@@ -1,4 +1,6 @@
+![](https://github.com/trngbich/WAPORWA/blob/master/img/wiki/model_SMbalance/Slide7.PNG)
 # Data
+![](https://github.com/trngbich/WAPORWA/blob/master/img/wiki/model_SMbalance/Slide10.PNG)
 ## Input Data
 | Variable Name|Shortname|Timestep| DataType  |
 | ------------- |:-------------:|:-------------:| -----:|
@@ -65,6 +67,17 @@ Consumed fraction per land use class
 | Incremental ET | etincr |monthly| netCDF |
 
 # Methodology
+## Step 1: Calculate surface runoff, percolation and temporary soil moisture 
+![](https://github.com/trngbich/WAPORWA/blob/master/img/wiki/model_SMbalance/Slide12.PNG)
+
+## Step 2: Calculate soil moisture storage when there is no incremental ET
+![](https://github.com/trngbich/WAPORWA/blob/master/img/wiki/model_SMbalance/Slide13.PNG)
+
+## Step 3: Calculate soil moisture storage and supply when there is incremental ET
+![](https://github.com/trngbich/WAPORWA/blob/master/img/wiki/model_SMbalance/Slide14.PNG)
+
+## Step 4: Calculate incremental surface runoff and percolation when there is incremental ET
+![](https://github.com/trngbich/WAPORWA/blob/master/img/wiki/model_SMbalance/Slide15.PNG)
 
 # Reference
 Yang, Y., Donohue, R.J., McVicar, T.R., 2016. Global estimation of effective plant rooting depth: Implications for hydrological modeling. Water Resour. Res. 52, 8260–8276. https://doi.org/10.1002/2016WR019392
