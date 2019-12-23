@@ -2,16 +2,16 @@
 # Data
 ![](https://github.com/trngbich/WAPORWA/blob/master/img/wiki/model_SMbalance/Slide10.PNG)
 ## Input Data
-| Variable Name|Shortname|Timestep| DataType  |
-| ------------- |:-------------:|:-------------:| -----:|
-| Precipitation      | p | monthly| netCDF |
-| Actual Evapotranspiration      | et|monthly| netCDF |
-| Interception| i |   monthly| netCDF |
-| Number of Rainy Days| nRD | monthly | netCDF |
-| Reference Evapotranspiration| ret| monthly | netCDF |
-| WaPOR Land Cover Classification | lcc| yearly| netCDF |
-| WA+ Landuse Categories| luwa | yearly | netCDF |
-| Saturated Water Content| thetasat | static| netCDF |
+| Variable Name|Shortname|Timestep| DataType  | Mathematical symbol|
+| ------------- |:-------------:|:-------------:| -----:| :-: |
+| Precipitation      | p | monthly| netCDF | *P* |
+| Actual Evapotranspiration      | et|monthly| netCDF | *ET<sub>a</sub>* |
+| Interception| i |   monthly| netCDF | *I*|
+| Number of Rainy Days| nRD | monthly | netCDF | *n* |
+| Reference Evapotranspiration| ret| monthly | netCDF | *ET<sub>r</sub>*|
+| WaPOR Land Cover Classification | lcc| yearly| netCDF | - |
+| WA+ Landuse Categories| luwa | yearly | netCDF | - |
+| Saturated Water Content| thetasat | static| netCDF |  &theta;<sub>sat</sub>|
 
 ## Look-up tables
 Root depth look-up table (Yang et al., 2016) 
@@ -51,22 +51,31 @@ Consumed fraction per land use class
 |Irrigated crops|0.80|
 
 ## Intermediate variables
-| Variable Name|Shortname|Timestep| DataType  |
-| ------------- |:-------------:|:-------------:| -----:|
-| Supply      | qsupply| monthly| xarray.DataArray|
-| Surface Runoff      | sro| monthly| xarray.DataArray|
-| Incremental Surface Runoff| sro_incr|monthly| xarray.DataArray|
-| Percolation| perc|monthly| xarray.DataArray|
-| Incremental Percolation| perc_incr|monthly| xarray.DataArray|
-| Soil moisture storage| sm |monthly| xarray.DataArray|
+| Variable Name|Shortname|Timestep| DataType  | Mathematical Symbol |
+| ------------- |:-------------:|:-------------:| -----:| :-: |
+| Rootdepth      | rd| monthly| xarray.DataArray| *z<sub>root-zone</sub>*|
+| Maximum Rootzone soil moisture storage      | smax| monthly| xarray.DataArray| *S<sub>max</sub>*|
+| Supply      | qsupply| monthly| xarray.DataArray| *Q<sub>supply</sub>*|
+| Surface Runoff      | sro| monthly| xarray.DataArray| *Q<sub>sro<sub>rain</sub></sub>* |
+| Incremental Surface Runoff| sro_incr|monthly| xarray.DataArray| *Q<sub>sro<sub>incr</sub></sub>*|
+| Percolation| perc|monthly| xarray.DataArray|*Q<sub>perc<sub>rain</sub></sub>* |
+| Incremental Percolation| perc_incr|monthly| xarray.DataArray|*Q<sub>perc<sub>incr</sub></sub>*|
+| Soil moisture storage| sm |monthly| xarray.DataArray|*S*|
 
 ## Output Data
-| Variable Name|Shortname|Timestep| DataType  |
-| ------------- |:-------------:|:-------------:| -----:|
-| Rainfall ET      | etrain | monthly| netCDF |
-| Incremental ET | etincr |monthly| netCDF |
+| Variable Name|Shortname|Timestep| DataType  | Mathematical symbol|
+| ------------- |:-------------:|:-------------:| -----:| :-: |
+| Rainfall ET      | etrain | monthly| netCDF | *ET<sub>rain</sub>* |
+| Incremental ET | etincr |monthly| netCDF |*ET<sub>incr</sub>*|
 
 # Methodology
+## Step 0: Calculate Maximum Rootzone soil moisture storage  
+Look up root-depth (z<sub>root-zone</sub>) based on Land Cover Classification 
+
+Then, maximum Rootzone soil moisture storage is calculated as:
+
+*S<sub>max</sub> = &theta;<sub>sat</sub> x z<sub>root-zone</sub>*
+
 ## Step 1: Calculate surface runoff, percolation and temporary soil moisture 
 ![](https://github.com/trngbich/WAPORWA/blob/master/img/wiki/model_SMbalance/Slide12.PNG)
 
