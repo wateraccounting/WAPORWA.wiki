@@ -1,8 +1,8 @@
 # Water Balance
-![](https://github.com/trngbich/WAPORWA/blob/master/img/wiki/sheet1/sheet1_wb.PNG)
+![](https://github.com/trngbich/WAPORWA/blob/master/img/wiki/sheet1/sheet1_wb.png)
 
 # Terminology
-![](https://github.com/trngbich/WAPORWA/blob/master/img/wiki/sheet1/sheet1_template.PNG)
+![](https://github.com/trngbich/WAPORWA/blob/master/img/wiki/sheet1/sheet1_template.png)
 
 | Wa+ Sheet 1 Flux | Description | Data used | Calculation approach |
 | :-- | :-- | :-- | :-- |
