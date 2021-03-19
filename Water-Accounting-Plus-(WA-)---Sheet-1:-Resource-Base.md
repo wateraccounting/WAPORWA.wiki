@@ -3,6 +3,7 @@
 
 # Terminology
 ![](https://github.com/trngbich/WAPORWA/blob/master/img/wiki/sheet1/sheet1_template.png)
+![](https://surfdrive.surf.nl/files/index.php/s/hOpe6OtIjvSbbp6/download?path=%2F&files=sheet1_template.png)
 
 | Wa+ Sheet 1 Flux | Description | Data used | Calculation approach |
 | :-- | :-- | :-- | :-- |
