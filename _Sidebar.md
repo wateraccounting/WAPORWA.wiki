@@ -24,8 +24,5 @@
 # How to contribute?
 [How to contribute?](Contribute)
 
-# Road map
-[Road map](Roadmap)
-
 # Projects
-[Projects](Projects)
+[Using Remote Sensing in support of solutions to reduce agricultural water productivity gaps](https://www.wateraccounting.org/projects/wapor.html)
