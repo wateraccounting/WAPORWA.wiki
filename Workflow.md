@@ -16,7 +16,7 @@
 [**:notebook: Notebook** Create input netCDF files](./notebooks/1_Create_NetCDF.ipynb)
 
 #### 2. Monthly Pixel-based Soil Moisture Balance module 
-![](./img/README/3_pixelbased.png)
+![](https://surfdrive.surf.nl/files/index.php/s/Iltin5kuOJ1ofCB/download?path=%2F&files=3_pixelbased.png)
 
 [**:notebook: Notebook** Run model](./notebooks/3_RunSMBalance.ipynb)
 
